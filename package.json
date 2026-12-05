@@ -21,5 +21,13 @@
     "playwright": "^1.65.2",
     "playwright-core": "^1.65.2",
     "undici-types": "^8.9.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcoscezar19/qa-gastrocore-ci.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcoscezar19/qa-gastrocore-ci/issues"
+  },
+  "homepage": "https://github.com/marcoscezar19/qa-gastrocore-ci#readme"
 }

@@ -1,0 +1,74 @@
+name: QA E2E - GastroCore Lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Navegador para execução manual'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - chromium
+          - firefox
+          - webkit
+  schedule:
+    # Execução noturna às 03:00 UTC (00:00 BRT no fuso -03)
+    - cron: '0 3 * * *'
+
+concurrency:
+  group: qa-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright-e2e:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar navegadores do Playwright
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Executar testes E2E no GastroCore Lab
+        if: inputs.browser == '' || inputs.browser == 'all' || inputs.browser == matrix.browser
+        env:
+          BASE_URL: https://lab.gastrocore.cesic.com.br
+          CI: 'true'
+        run: npx playwright test --project=${{ matrix.browser }}
+
+      - name: Gerar Job Summary
+        if: always()
+        run: |
+          echo "### Execução Playwright E2E - GastroCore Lab" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Browser:** \`${{ matrix.browser }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Evento:** \`${{ github.event_name }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Status do job:** \`${{ job.status }}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar relatório HTML (playwright-report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7
