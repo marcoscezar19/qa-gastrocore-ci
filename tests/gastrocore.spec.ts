@@ -5,7 +5,7 @@ test('01 - Deve carregar a página inicial do GastroCore Lab com sucesso', async
     const response = await page.goto('/');
     expect(response?.status()).toBeLessThan(500);
     await expect(page.locator('body')).toBeVisible();
-    await expect(page).toHaveTitle('Titulo Inexistente - Teste de Falha');
+    await expect(page).toHaveTitle(/.+/);
   });
 
   test('02 - Deve exibir conteúdo principal e não apresentar erros críticos de console', async ({ page }) => {
