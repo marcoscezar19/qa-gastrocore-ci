@@ -1,7 +1,7 @@
 {
   "name": "qa-gastrocore-ci",
   "version": "1.0.0",
-  "description": "",
+  "description": "!QA E2E - GastroCore Lab https://github.com/marcoscezar19/https://github.com/marcoscezar19/qa-gastrocore-ci.git/actions/workflows/qa-e2e.yml/badge.svg",
   "main": "index.js",
   "directories": {
     "test": "tests"
@@ -15,7 +15,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "playwright": "^1.65.2",
