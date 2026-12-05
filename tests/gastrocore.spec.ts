@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('GastroCore Lab - Fluxos E2E', () => {
-  test('01 - Deve carregar a página inicial do GastroCore Lab com sucesso', async ({ page }) => {
+test('01 - Deve carregar a página inicial do GastroCore Lab com sucesso', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.status()).toBeLessThan(500);
     await expect(page.locator('body')).toBeVisible();
-    await expect(page).toHaveTitle(/.+/);
+    await expect(page).toHaveTitle('Titulo Inexistente - Teste de Falha');
   });
 
   test('02 - Deve exibir conteúdo principal e não apresentar erros críticos de console', async ({ page }) => {
